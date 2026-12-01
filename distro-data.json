@@ -30,10 +30,10 @@
             ],
             "Name": "udroid-jammy-raw",
             "FirendlyName": "Ubuntu 22.04 LTS - Jammy (raw)",
-            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/jammy-raw-arm64.tar.gz",
-            "aarch64sha": "bb2e1d146e239c339532ddc9e10b2d8fd0280edb2e35bcd99249d6d84bd6d5d6",
-            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/jammy-raw-armhf.tar.gz",
-            "armhfsha": "dd7463447065b158b21d17682a0c92fcf9f2959ada7debd23e3519e1b076fcaf",
+            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/jammy-raw-arm64.tar.gz",
+            "aarch64sha": "c0dcbff5e153f40516cbe1250492479fc968cfee508425d5ad407b5db353b20a",
+            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/jammy-raw-armhf.tar.gz",
+            "armhfsha": "5037d5423868ebe158b95202954bbaa3b2d6732b473b34679de0cf19cb95b1f9",
             "amd64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R100/jammy-raw-amd64.tar.gz",
             "amd64sha": "eadbdf2bd7d4e9caecb6b57df303d32807fdc2f21fd58565682e8399ab27942c"
         },
@@ -60,12 +60,12 @@
             ],
             "Name": "udroid-jammy-gnome",
             "FirendlyName": "Ubuntu 22.04 LTS - Jammy (GNOME) [unstabl]",
-            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/jammy-gnome-arm64.tar.gz",
-            "aarch64sha": "968f5121d8c715d4c5161bd811243e23735f1baebc8b6e72d56d92997af8d59a",
+            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/jammy-gnome-arm64.tar.gz",
+            "aarch64sha": "784e7560864bff9a944c8e598ac58e7062fae1abbfb8e163713b1299b0340f14",
             "amd64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R100/jammy-gnome-amd64.tar.gz",
             "amd64sha": "7b6ccd79abbc062767a45a4274f98f5a2932c07689f315cf294aee8dbef960b3",
-            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/jammy-gnome-armhf.tar.gz",
-            "armhfsha": "4bb4a4ff61b554bd74d17cadac3566661250b37c7bea42078aa2ac2f1e6b350b"
+            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/jammy-gnome-armhf.tar.gz",
+            "armhfsha": "663f9c5782498188c6de3a07664d99099c4b00eeb40ca24d40a735cf4417a2b8"
         },
         "mate": {
             "arch": [
@@ -209,10 +209,10 @@
             "FirendlyName": "noble raw",
             "amd64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R100/noble-raw-amd64.tar.gz",
             "amd64sha": "4f59b5e612de4e8c949fb8b86cfe8693a6ad935b1447ae35d2d4caf5e8ed3434",
-            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/noble-raw-arm64.tar.gz",
-            "aarch64sha": "27e1b7db90c5c647460ca27bb0a049ed26af793b819c03097c8899aaf0f33006",
-            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/noble-raw-armhf.tar.gz",
-            "armhfsha": "3830c7178a1519b91b7f91b0d5ae42002b4c9f09f6b29acab991b0e55ea1e1d5"
+            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/noble-raw-arm64.tar.gz",
+            "aarch64sha": "b6c54fb05a08fc1081be9b4a6c4675209a73a191a9d5b736bcb5e5f70c0487af",
+            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/noble-raw-armhf.tar.gz",
+            "armhfsha": "c3e192fa2dc3f440f7efe7d4248787bccea94cc8a1b15d27d6fd99347caef5c7"
         },
         "xfce4": {
             "arch": [
@@ -237,10 +237,10 @@
             ],
             "Name": "noble-gnomeRaw",
             "FirendlyName": "noble gnomeRaw",
-            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/noble-gnomeRaw-armhf.tar.gz",
-            "armhfsha": "01f8ce33ad52899eb36cd169e63af828cc430969c253a08c927cccc815a4427f",
-            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/noble-gnomeRaw-arm64.tar.gz",
-            "aarch64sha": "5dcc7c3147bfc9b48808ce6c7102e57319cc29ade11bff4d9d295539531ef711"
+            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/noble-gnomeRaw-armhf.tar.gz",
+            "armhfsha": "8ae2d59e0dbd2317d703503826c6b018055f3679a28ebb86831bdc9cc792c698",
+            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/noble-gnomeRaw-arm64.tar.gz",
+            "aarch64sha": "691ed6b979ed3050dc5ea60e9f903c582c40fdfe6a2b81202e1b8506cf835648"
         },
         "xfce4Raw": {
             "arch": [
@@ -251,10 +251,10 @@
             ],
             "Name": "noble-xfce4Raw",
             "FirendlyName": "noble xfce4Raw",
-            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/noble-xfce4Raw-arm64.tar.gz",
-            "aarch64sha": "e3b3d54478b3a37503b773afffde590adbe3f987bea98db2de483de2f76f12cc",
-            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/noble-xfce4Raw-armhf.tar.gz",
-            "armhfsha": "189b9270c7bef34c259e706da0ce66cddedd5b2ae141f958d7d0f2346cf262b2"
+            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/noble-xfce4Raw-arm64.tar.gz",
+            "aarch64sha": "d41760d75066eabfaeaf3b27719e940cf7173d54c4b59666fd57e9d8716f6cf1",
+            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/noble-xfce4Raw-armhf.tar.gz",
+            "armhfsha": "af3129f652654f2b7028cc632c77b5106ab5e2342cc40995523752923e9c22f4"
         }
     },
     "oracular": {
@@ -298,12 +298,12 @@
             ],
             "Name": "plucky-raw",
             "FirendlyName": "plucky raw",
-            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/plucky-raw-armhf.tar.gz",
-            "armhfsha": "1203d7a966b8e3ddeffd8b6336ed66167edc5fa077717f57492306441cd9a8c6",
+            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/plucky-raw-armhf.tar.gz",
+            "armhfsha": "410aa577ebb54cb47871b81a607299699e8fb752942e3a58f8dc36a5b16de4bd",
             "amd64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R100/plucky-raw-amd64.tar.gz",
             "amd64sha": "3433596fdb8dc6d7e72a7ac1b75e565fd8dfa2412c296f49fb50b0933f5bce39",
-            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/plucky-raw-arm64.tar.gz",
-            "aarch64sha": "9df08bfae7825d0dad1771e06298eaad5d7af5c4862a3237db4f5aadd062abce"
+            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/plucky-raw-arm64.tar.gz",
+            "aarch64sha": "271086aa8ccaf59710c16cf204392d3118a5aee7dafd4a13a739676119962f88"
         },
         "gnomeRaw": {
             "arch": [
@@ -312,8 +312,8 @@
             ],
             "Name": "plucky-gnomeRaw",
             "FirendlyName": "plucky gnomeRaw",
-            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/plucky-gnomeRaw-arm64.tar.gz",
-            "aarch64sha": "1465756f274785615d42b371d59be189c26742072c301b74ce334a7f68a6f60b"
+            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/plucky-gnomeRaw-arm64.tar.gz",
+            "aarch64sha": "ba107301686d9405e8790366a79e72ec66078c489951e2db38a81a000abad2fe"
         }
     },
     "questing": {
@@ -330,10 +330,10 @@
             ],
             "Name": "questing-raw",
             "FirendlyName": "questing raw",
-            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/questing-raw-arm64.tar.gz",
-            "aarch64sha": "d82e6135e4bb6cd92e28e157a9c0524fcfe2ad4b61c3cecca8144019a57bbbe3",
-            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/questing-raw-armhf.tar.gz",
-            "armhfsha": "77b184cd10df8d9a3419c430b8bb59a81e12fd3a5eeee0089b5e13442f5596cd"
+            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/questing-raw-arm64.tar.gz",
+            "aarch64sha": "811b4babd7155e4892e52a9a808b7f80edbacda0cf659e2d5ff566176679b027",
+            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/questing-raw-armhf.tar.gz",
+            "armhfsha": "5143e175c7d8897879627e48e2763c4f486bd48b1a7d01606bcb0ab1baa404ab"
         }
     },
     "resolute": {
@@ -351,10 +351,10 @@
             ],
             "Name": "resolute-raw",
             "FirendlyName": "resolute raw",
-            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/resolute-raw-armhf.tar.gz",
-            "armhfsha": "3dcf7dbbd7cdbfe59395b01b9758be49a034adb2de6b36f6fc843efffc5e9445",
-            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/resolute-raw-arm64.tar.gz",
-            "aarch64sha": "73669633e98cf443058b980983c24496f7e25272dd58b6e314e40fe8d34340c0"
+            "armhfurl": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/resolute-raw-armhf.tar.gz",
+            "armhfsha": "607d9c7a5cdf3850f5ffb424ab3fe10338ac10e4e4fccbeec194ffac4e2b409b",
+            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/resolute-raw-arm64.tar.gz",
+            "aarch64sha": "7db17b2a7e57599f4145615e1508df2cf4ef8e5260a8b0961e743b5196c6ca96"
         },
         "plasma": {
             "arch": [
@@ -363,8 +363,8 @@
             ],
             "Name": "resolute-plasma",
             "FirendlyName": "resolute plasma",
-            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/resolute-plasma-arm64.tar.gz",
-            "aarch64sha": "4935181e9ac3bb5c498870b5a2e5acd5fa8c6c8a88481afc8982ccad68e6992f"
+            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/resolute-plasma-arm64.tar.gz",
+            "aarch64sha": "de3695b4f8367d517ad428c1c172fdcb911ac34ef2265d913c8be59b97146001"
         }
     },
     "trixie": {
@@ -379,8 +379,8 @@
             ],
             "Name": "trixie-plasma",
             "FirendlyName": "trixie plasma",
-            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R122/trixie-plasma-arm64.tar.gz",
-            "aarch64sha": "da5de2c3098c63c507959152cf2b5a7f79e38a3cfa22bc61a0f03574e2c9eb0f"
+            "aarch64url": "https://github.com/RandomCoderOrg/udroid-download/releases/download/V3R123/trixie-plasma-arm64.tar.gz",
+            "aarch64sha": "05b5efddd91193e9a252d6b0faf6d61499a99c68bde364f16bb06b30dacb701a"
         }
     }
 }
