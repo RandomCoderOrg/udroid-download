@@ -30,54 +30,58 @@ EOF_SOURCES
 }
 
 case "${1:-arm64}" in
-    arm64|amd64) _arch="${1:-arm64}" ;;
-    all) _arch="arm64" ;;
+    arm64|armhf|amd64) _architectures="${1:-arm64}" ;; 
+    all|-a) _architectures="arm64 armhf amd64" ;; 
     *)
-        die "Noble MATE supports ARM64 and AMD64 (usage: $0 [arm64|amd64|all])"
+        die "Noble MATE supports ARM64, ARMHF, and AMD64 (usage: $0 [arm64|armhf|amd64|all])"
         ;;
 esac
 
-build_target="${frn}-${_arch}"
-build_complete=false
+current_build=""
 cleanup_build() {
-    if [ "$build_complete" = false ]; then
-        do_unmount "$build_target" || true
+    if [[ -n "$current_build" ]]; then
+        do_unmount "$current_build" || true
     fi
 }
 trap cleanup_build EXIT
 
-shout "Bootstrapping Ubuntu Noble MATE [${_arch}]..."
-do_build "$build_target" "$_arch"
+for arch in $_architectures; do
+    build_target="${frn}-${arch}"
+    current_build="$build_target"
 
-shout "Unmounting Noble MATE root filesystem..."
-do_unmount "$build_target"
-build_complete=true
+    shout "Bootstrapping Ubuntu Noble MATE [${arch}]..."
+    do_build "$build_target" "$arch"
 
-# Android's Termux app sandbox can reject hard-link creation while extracting
-# a rootfs. Store each hard-linked path as a regular file so tar extraction
-# works without root privileges or linkat permissions inside the app sandbox.
-archive="${build_target}.tar.gz"
-shout "Packing a Termux-compatible Noble MATE root filesystem..."
-$SUDO tar \
-    --hard-dereference \
-    --one-file-system \
-    --exclude='./data' \
-    --exclude='./apex' \
-    --exclude='./vendor' \
-    --exclude='./system' \
-    --exclude='./sdcard' \
-    --exclude='./dev/*' \
-    --exclude='./proc/*' \
-    --exclude='./sys/*' \
-    --exclude='./tmp/*' \
-    --exclude='./mnt/*' \
-    --exclude='./media/*' \
-    --exclude='./lost+found/*' \
-    --exclude='*.l2s.*' \
-    --exclude-caches-all \
-    -czf "$archive" \
-    -C "$build_target" .
-gzip --test "$archive" || die "Termux-compatible rootfs archive is corrupt"
+    shout "Unmounting Noble MATE root filesystem..."
+    do_unmount "$build_target"
+    current_build=""
+
+    # Android's Termux app sandbox can reject hard-link creation while extracting
+    # a rootfs. Store each hard-linked path as a regular file so tar extraction
+    # works without root privileges or linkat permissions inside the app sandbox.
+    archive="${build_target}.tar.gz"
+    shout "Packing a Termux-compatible Noble MATE root filesystem..."
+    $SUDO tar \
+        --hard-dereference \
+        --one-file-system \
+        --exclude='./data' \
+        --exclude='./apex' \
+        --exclude='./vendor' \
+        --exclude='./system' \
+        --exclude='./sdcard' \
+        --exclude='./dev/*' \
+        --exclude='./proc/*' \
+        --exclude='./sys/*' \
+        --exclude='./tmp/*' \
+        --exclude='./mnt/*' \
+        --exclude='./media/*' \
+        --exclude='./lost+found/*' \
+        --exclude='*.l2s.*' \
+        --exclude-caches-all \
+        -czf "$archive" \
+        -C "$build_target" .
+    gzip --test "$archive" || die "Termux-compatible rootfs archive is corrupt"
+done
 
 shout "Noble MATE build complete. Output:"
-ls -lh "$archive"
+ls -lh "${frn}"-*.tar.gz
