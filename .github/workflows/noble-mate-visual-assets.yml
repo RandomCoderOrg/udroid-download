@@ -1,0 +1,118 @@
+name: Collect Noble MATE visual assets
+
+on:
+  push:
+    branches:
+      - feat/noble-mate-termux-x11-20261124
+    paths:
+      - .github/workflows/noble-mate-visual-assets.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect-assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Collect the real Ubuntu theme and wallpaper packages
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get update
+          sudo apt-get install -y git ca-certificates
+          mkdir -p "$RUNNER_TEMP/noble-mate-visual-assets/debs"
+          cd "$RUNNER_TEMP/noble-mate-visual-assets/debs"
+
+          packages=(
+            ubuntu-mate-wallpapers-hirsute
+            ubuntu-wallpapers-hirsute
+            ubuntu-mate-wallpapers-jammy
+            ubuntu-mate-themes
+            ubuntu-mate-icon-themes
+            ubuntu-mate-default-settings
+            yaru-theme-gtk
+            yaru-theme-icon
+            suru-icon-theme
+            mate-themes
+            plank
+            mate-indicator-applet
+            mate-applet-brisk-menu
+            proot
+            neofetch
+          )
+          for package in "${packages[@]}"; do
+            echo "===== apt-get download $package ====="
+            apt-get download "$package"
+          done
+
+          # The modern archive intentionally keeps the Hirsute wallpaper in
+          # grayscale. Fetch the original 21.04 package so the actual purple
+          # Hirsute Hippo wallpaper from the reference can be compared locally.
+          curl --fail --location --retry 5 --retry-all-errors \
+            --output ubuntu-wallpapers-hirsute_21.04.1-0ubuntu1_all.deb \
+            https://old-releases.ubuntu.com/ubuntu/pool/main/u/ubuntu-wallpapers/ubuntu-wallpapers-hirsute_21.04.1-0ubuntu1_all.deb
+          curl --fail --location --retry 5 --retry-all-errors \
+            --output ubuntu-wallpapers_21.04.1-0ubuntu1_all.deb \
+            https://old-releases.ubuntu.com/ubuntu/pool/main/u/ubuntu-wallpapers/ubuntu-wallpapers_21.04.1-0ubuntu1_all.deb
+
+      - name: Fetch the exact Suru++ Ubuntu icon theme source
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          out="$RUNNER_TEMP/noble-mate-visual-assets"
+          git clone --filter=blob:none --depth=1 https://github.com/Bonandry/suru-plus-ubuntu.git "$RUNNER_TEMP/suru-plus-ubuntu"
+          git -C "$RUNNER_TEMP/suru-plus-ubuntu" rev-parse HEAD | tee "$out/suru-plus-ubuntu.commit"
+          cp -a "$RUNNER_TEMP/suru-plus-ubuntu/Suru++-Ubuntu" "$out/Suru++-Ubuntu"
+          suru_commit="$(git -C "$RUNNER_TEMP/suru-plus-ubuntu" rev-parse HEAD)"
+          curl --fail --location --retry 5 --retry-all-errors \
+            --output "$out/suru-plus-ubuntu-$suru_commit.tar.gz" \
+            "https://codeload.github.com/Bonandry/suru-plus-ubuntu/tar.gz/$suru_commit"
+          sha256sum "$out/suru-plus-ubuntu-$suru_commit.tar.gz" | tee "$out/suru-plus-ubuntu.tarball.sha256"
+          cp "$RUNNER_TEMP/suru-plus-ubuntu/LICENSE" "$RUNNER_TEMP/suru-plus-ubuntu/COPYING" "$out/" 2>/dev/null || true
+          cp "$RUNNER_TEMP/suru-plus-ubuntu/AUTHORS" "$RUNNER_TEMP/suru-plus-ubuntu/CREDITS" "$out/" 2>/dev/null || true
+
+      - name: Extract and inventory theme assets for local inspection
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          out="$RUNNER_TEMP/noble-mate-visual-assets"
+          mkdir -p "$out/extracted" "$out/extracted-original-hirsute" "$out/extracted-original-default"
+          for deb in "$out"/debs/*.deb; do
+            if [[ "$deb" == *ubuntu-wallpapers-hirsute_21.04.1-0ubuntu1_all.deb ]]; then
+              dpkg-deb -x "$deb" "$out/extracted-original-hirsute"
+            elif [[ "$deb" == *ubuntu-wallpapers_21.04.1-0ubuntu1_all.deb ]]; then
+              dpkg-deb -x "$deb" "$out/extracted-original-default"
+            else
+              dpkg-deb -x "$deb" "$out/extracted"
+            fi
+          done
+          {
+            echo "### Packages"
+            dpkg-deb -f "$out"/debs/*.deb Package Version Architecture 2>/dev/null || true
+            echo "### Wallpaper files (Noble compatibility packages)"
+            find "$out/extracted/usr/share/backgrounds" -type f 2>/dev/null | sort
+            echo "### Original Hirsute 21.04 supplementary wallpaper files"
+            find "$out/extracted-original-hirsute/usr/share/backgrounds" -type f 2>/dev/null | sort
+            echo "### Original Hirsute 21.04 default wallpaper files"
+            find "$out/extracted-original-default/usr/share/backgrounds" -type f 2>/dev/null | sort
+            echo "### GTK and Marco themes"
+            find "$out/extracted/usr/share/themes" -maxdepth 3 -name index.theme -o -name metacity-theme-1.xml 2>/dev/null | sort
+            echo "### Icon theme names"
+            find "$out/extracted/usr/share/icons" -maxdepth 2 -name index.theme -print 2>/dev/null | sort
+            echo "### Mutiny panel files"
+            find "$out/extracted/usr/share/mate-panel/layouts" -maxdepth 1 -type f -print 2>/dev/null | sort
+            echo "### Plank themes"
+            find "$out/extracted/usr/share/plank/themes" -maxdepth 2 -type f -print 2>/dev/null | sort
+          } > "$out/asset-inventory.txt"
+          cat "$out/asset-inventory.txt"
+          sha256sum "$out"/debs/*.deb "$out"/Suru++-Ubuntu/index.theme "$out"/suru-plus-ubuntu.commit > "$out/SHA256SUMS"
+
+      - name: Upload package and theme asset bundle for local validation
+        uses: actions/upload-artifact@v4
+        with:
+          name: noble-mate-visual-assets
+          path: ${{ runner.temp }}/noble-mate-visual-assets/
+          if-no-files-found: error
+          retention-days: 3
